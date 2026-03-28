@@ -1,0 +1,47 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 5 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 0 >>
+stream
+BT
+/F1 18 Tf
+100 720 Td
+(Rules to Learn to Code) Tj
+0 -24 Td
+(1. Practice daily with real projects.) Tj
+0 -24 Td
+(2. Read documentation and ask questions.) Tj
+0 -24 Td
+(3. Build small apps to reinforce concepts.) Tj
+0 -24 Td
+(4. Test your code and fix bugs as you go.) Tj
+0 -24 Td
+(5. Stay consistent and keep learning.) Tj
+0 -24 Td
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f
+0000000010 00000 n
+0000000060 00000 n
+0000000122 00000 n
+0000000200 00000 n
+0000000284 00000 n
+trailer
+<< /Root 1 0 R /Size 6 >>
+startxref
+350
+%%EOF

@@ -608,6 +608,26 @@ input[type='number'] {
   background: rgba(15, 23, 42, 0.96);
 }
 
+.download-card {
+  transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+  border-color: rgba(59, 130, 246, 0.28);
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.95), rgba(10, 18, 35, 0.95));
+}
+
+.download-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(59, 130, 246, 0.45);
+  background: rgba(12, 19, 38, 0.98);
+}
+
+.download-card h3 {
+  color: #ffffff;
+}
+
+.download-card small {
+  color: var(--muted);
+}
+
 .project-card h3 {
   margin: 0;
 }

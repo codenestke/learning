@@ -1,7 +1,24 @@
+const apiBase = window.location.pathname.includes('/public/') ? '/public' : '';
+
 async function fetchJson(path) {
   const response = await fetch(path);
   if (!response.ok) throw new Error('Server error');
   return await response.json();
+}
+
+function getLocalUsers() {
+  const raw = localStorage.getItem('codenestUsers');
+  if (!raw) return [];
+  try {
+    return JSON.parse(raw).map(user => ({
+      ...user,
+      membership: user.membership || false,
+      progress: user.progress || 0,
+      source: 'local'
+    }));
+  } catch {
+    return [];
+  }
 }
 
 function renderUsers(users) {
@@ -12,6 +29,7 @@ function renderUsers(users) {
     <div class="project-card">
       <strong>${user.email}</strong>
       <p>Progress: ${user.progress || 0}% · Membership: ${user.membership ? 'Active' : 'Pending'}</p>
+      <p class="small-text">Source: ${user.source || 'remote'}</p>
     </div>
   `).join('');
 }
@@ -32,27 +50,29 @@ function renderPayments(payments) {
 }
 
 async function loadUsers() {
+  const localUsers = getLocalUsers();
   try {
-    const users = await fetchJson('/users');
-    renderUsers(users);
+    const users = await fetchJson(`${apiBase}/users`);
+    renderUsers([...users, ...localUsers]);
   } catch (error) {
-    document.getElementById('usersList').textContent = error.message;
+    renderUsers(localUsers);
   }
 }
 
 async function loadPayments() {
   try {
-    const payments = await fetchJson('/payments');
+    const payments = await fetchJson(`${apiBase}/payments`);
     renderPayments(payments);
   } catch (error) {
-    document.getElementById('paymentsList').textContent = error.message;
+    const container = document.getElementById('paymentsList');
+    if (container) container.textContent = 'Backend unavailable. No payment requests to show.';
   }
 }
 
 async function approvePayment(email) {
   if (!confirm(`Approve membership for ${email}?`)) return;
   try {
-    const response = await fetch('/approve', {
+    const response = await fetch(`${apiBase}/approve`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email })
@@ -63,7 +83,7 @@ async function approvePayment(email) {
     loadPayments();
     loadUsers();
   } catch (error) {
-    alert(error.message);
+    alert('Unable to approve through backend: ' + error.message);
   }
 }
 
@@ -71,7 +91,7 @@ window.addEventListener('DOMContentLoaded', () => {
   const role = localStorage.getItem('codenestRole');
   const adminAccess = localStorage.getItem('codenestAdminAccess');
   if (role !== 'admin' && adminAccess !== 'true') {
-    window.location.href = '/login.html';
+    window.location.href = 'login.html';
     return;
   }
   loadPayments();

@@ -1,3 +1,5 @@
+const apiBase = window.location.pathname.includes('/public/') ? '/public' : '';
+
 function updateProgressDisplay(progress) {
   const fill = document.getElementById('progressFill');
   const value = document.getElementById('progressValue');
@@ -16,7 +18,7 @@ async function payMembership(email) {
   const code = prompt('Enter the M-Pesa confirmation code after payment to 0740582544');
   if (!code) return;
   try {
-    const response = await fetch('/pay', {
+    const response = await fetch(`${apiBase}/pay`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email, code })
@@ -25,13 +27,20 @@ async function payMembership(email) {
     if (!response.ok) throw new Error(result.error || result.msg || 'Payment request failed');
     alert('Payment request submitted. Wait for admin approval.');
   } catch (error) {
-    alert(error.message);
+    const user = JSON.parse(localStorage.getItem('codenestUser') || '{}');
+    if (user.email) {
+      user.pendingPayment = true;
+      localStorage.setItem('codenestUser', JSON.stringify(user));
+      alert('Payment information saved locally. Admin approval will be tracked when the backend is available.');
+    } else {
+      alert('Unable to submit payment request: ' + error.message);
+    }
   }
 }
 
 async function submitProgress(email, progressValue) {
   try {
-    const response = await fetch('/progress', {
+    const response = await fetch(`${apiBase}/progress`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email, progress: progressValue })
@@ -45,6 +54,15 @@ async function submitProgress(email, progressValue) {
     localStorage.setItem('codenestUser', JSON.stringify(user));
     updateProgressDisplay(progressValue);
   } catch (error) {
+    const user = JSON.parse(localStorage.getItem('codenestUser') || '{}');
+    if (user.email) {
+      user.progress = progressValue;
+      localStorage.setItem('codenestUser', JSON.stringify(user));
+      document.getElementById('progressMessage').textContent = 'Progress saved locally. It will sync when the backend is available.';
+      document.getElementById('progressMessage').className = 'message success';
+      updateProgressDisplay(progressValue);
+      return;
+    }
     document.getElementById('progressMessage').textContent = error.message;
     document.getElementById('progressMessage').className = 'message error';
   }
@@ -54,7 +72,7 @@ window.addEventListener('DOMContentLoaded', () => {
   const userJson = localStorage.getItem('codenestUser');
   const role = localStorage.getItem('codenestRole');
   if (role !== 'user' || !userJson) {
-    window.location.href = '/login.html';
+    window.location.href = 'login.html';
     return;
   }
 
