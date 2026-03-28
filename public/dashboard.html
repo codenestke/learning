@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Student Dashboard | CodeNest Academy</title>
+  <meta name="description" content="Track your progress, unlock membership, and access downloadable coding projects.">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/auth.js" defer></script>
+  <script src="assets/dashboard.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html"><img class="brand-logo" src="assets/photos/code%20head%20logo.jpg" alt="CodeNest logo" loading="lazy">CodeNest</a>
+      <nav class="nav-links">
+        <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
+        <button id="logoutBtn" class="button button-alt">Logout</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container dashboard-page">
+    <section class="section dashboard-header">
+      <div>
+        <p class="eyebrow">Student Dashboard</p>
+        <h1>Welcome back, <span id="userName">Learner</span></h1>
+        <p id="membershipStatus" class="status-pill">Loading membership status...</p>
+      </div>
+      <div class="progress-panel">
+        <div class="progress-label">Course progress</div>
+        <div class="progress-bar">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+        <span id="progressValue">0%</span>
+      </div>
+    </section>
+
+    <section class="section dashboard-grid">
+      <article class="card">
+        <h2>Your learning summary</h2>
+        <p id="dashboardSummary">Build your profile, complete lessons, and unlock premium modules.</p>
+      </article>
+      <article class="card">
+        <h2>Membership unlock</h2>
+        <p>Pay with M-Pesa and submit your payment code for admin approval.</p>
+        <button id="unlockBtn" class="button button-primary">Submit M-Pesa Code</button>
+        <p class="small-text">Send payment to 0740582544 and use the code from the confirmation SMS.</p>
+      </article>
+      <article class="card">
+        <h2>Download project bundles</h2>
+        <p>Access the project store after joining as a member.</p>
+        <a class="button button-secondary" href="projects.html">Browse learner projects</a>
+      </article>
+    </section>
+
+    <section class="section card update-panel">
+      <h2>Update your progress</h2>
+      <div class="form-row">
+        <label for="progressInput">Current progress (%)</label>
+        <input id="progressInput" type="number" min="0" max="100" placeholder="Enter completed progress" />
+      </div>
+      <button id="saveProgressBtn" class="button button-alt">Save progress</button>
+      <p id="progressMessage" class="message"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p>CodeNest Academy • Practical coding education.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

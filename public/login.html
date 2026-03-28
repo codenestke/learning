@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Login | CodeNest Academy</title>
+  <meta name="description" content="Login to your CodeNest Academy account to continue learning and access the dashboard.">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/auth.js" defer></script>
+</head>
+<body>
+  <main class="container section">
+    <article class="form-panel">
+      <h1>Welcome back</h1>
+      <p>Use your owner credentials to access the site directly as a learner. No separate registration is required.</p>
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="loginEmail">Email address</label>
+          <input id="loginEmail" type="email" placeholder="your@domain.com" required>
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" type="password" placeholder="Enter password" required>
+        </div>
+        <div class="form-group show-password-group">
+          <input id="loginShowPassword" type="checkbox">
+          <label for="loginShowPassword">Show password</label>
+        </div>
+        <button class="button button-primary" type="submit">Login</button>
+        <p id="loginMessage" class="message"></p>
+      </form>
+      <p>New here? <a href="register.html">Create an account</a>.</p>
+    </article>
+  </main>
+</body>
+</html>

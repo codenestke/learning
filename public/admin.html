@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Admin Panel | CodeNest Academy</title>
+  <meta name="description" content="Admin panel for approving membership requests and managing student progress.">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/auth.js" defer></script>
+  <script src="assets/admin.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html"><img class="brand-logo" src="assets/photos/code%20head%20logo.jpg" alt="CodeNest logo" loading="lazy">CodeNest</a>
+      <nav class="nav-links">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="projects.html">Projects</a>
+        <button id="logoutBtn" class="button button-alt">Logout</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container admin-page">
+    <section class="section admin-header">
+      <div>
+        <p class="eyebrow">Admin Control</p>
+        <h1>Approve payments and manage learners</h1>
+        <p>View user progress, membership status, and payment approvals in one place.</p>
+      </div>
+    </section>
+
+    <section class="section admin-grid">
+      <div class="card">
+        <h2>Pending payments</h2>
+        <div id="paymentsList" class="table-scroll">Loading payment requests...</div>
+      </div>
+      <div class="card">
+        <h2>Registered students</h2>
+        <div id="usersList" class="table-scroll">Loading users...</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p>CodeNest Academy • Admin control panel.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
